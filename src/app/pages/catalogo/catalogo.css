@@ -1,0 +1,19 @@
+.container{
+
+    margin-top:25px;
+
+}
+
+input{
+
+    max-width:450px;
+
+    margin:auto;
+
+}
+
+button{
+
+    min-width:120px;
+
+}

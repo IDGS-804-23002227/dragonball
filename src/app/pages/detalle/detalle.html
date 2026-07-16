@@ -1,0 +1,132 @@
+<app-navbar></app-navbar>
+
+<div class="container py-5">
+
+    <app-loading *ngIf="cargando"></app-loading>
+
+    <app-error *ngIf="error" [mensaje]="error">
+    </app-error>
+
+    <div *ngIf="personaje && !cargando" class="animate-fade-in">
+
+        <!-- Back Button at the Top -->
+        <div class="mb-4">
+            <a routerLink="/" class="btn btn-secondary py-2 px-3">
+                ← Regresar al catálogo
+            </a>
+        </div>
+
+        <div class="glass-panel p-4 p-md-5 mb-5">
+            <div class="row g-5 align-items-center">
+
+                <!-- Left Column: Character Image with Aura -->
+                <div class="col-md-5 text-center">
+                    <div class="hero-image-wrapper">
+                        <img [src]="personaje.image" [alt]="personaje.name" class="img-fluid hero-personaje-img">
+                    </div>
+                </div>
+
+                <!-- Right Column: Tech details -->
+                <div class="col-md-7">
+                    <div class="ps-md-3">
+                        <h2 class="display-5 text-white mb-2 fw-black">
+                            {{ personaje.name }}
+                        </h2>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge badge-race fs-6">{{ personaje.race }}</span>
+                            <span class="badge badge-gender fs-6">{{ personaje.gender }}</span>
+                        </div>
+
+                        <hr class="border-secondary opacity-25 mb-4">
+
+                        <!-- Stats Table Grid -->
+                        <div class="stats-panel p-4 mb-4">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="stat-card">
+                                        <span class="stat-label">Ki Base</span>
+                                        <span class="stat-value text-orange">{{ personaje.ki }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="stat-card">
+                                        <span class="stat-label">Ki Máximo</span>
+                                        <span class="stat-value text-gold">{{ personaje.maxKi }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="stat-card">
+                                        <span class="stat-label">Afiliación</span>
+                                        <span class="stat-value text-white">{{ personaje.affiliation }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="stat-card">
+                                        <span class="stat-label">Planeta de Origen</span>
+                                        <span class="stat-value text-white">{{ personaje.originPlanet?.name ||
+                                            'Desconocido' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Planet Details Banner if planet exists -->
+                        <div *ngIf="personaje.originPlanet"
+                            class="planet-banner p-3 mb-4 d-flex align-items-center gap-3">
+                            <div class="planet-img-wrapper" *ngIf="personaje.originPlanet.image">
+                                <img [src]="personaje.originPlanet.image" [alt]="personaje.originPlanet.name"
+                                    class="planet-thumbnail">
+                            </div>
+                            <div>
+                                <h6 class="mb-1 text-white">Planeta: {{ personaje.originPlanet.name }}</h6>
+                                <p class="mb-0 text-muted small">
+                                    {{ personaje.originPlanet.isDestroyed ? 'Destruido' : 'Activo' }} - {{
+                                    personaje.originPlanet.description | slice:0:150 }}...
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Description Box -->
+                        <div class="description-section">
+                            <h5 class="text-white mb-2">Descripción</h5>
+                            <p class="description-text">
+                                {{ personaje.description || 'Sin descripción disponible.' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Transformations Section -->
+        <div *ngIf="personaje.transformations?.length" class="transformations-section">
+            <h3 class="mb-4 text-black text-center text-md-start">
+                Transformaciones Disponibles
+            </h3>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+                <div class="col" *ngFor="let t of personaje.transformations">
+
+                    <div class="card transformation-card glass-panel border-0 h-100">
+                        <div class="transformation-img-container">
+                            <img [src]="t.image" [alt]="t.name" class="transformation-img">
+                        </div>
+                        <div class="card-body text-center p-3">
+                            <h6 class="text-white mb-1 fw-bold">
+                                {{ t.name }}
+                            </h6>
+                            <span class="badge badge-ki-t">
+                                KI: {{ t.ki }}
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

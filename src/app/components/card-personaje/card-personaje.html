@@ -1,0 +1,44 @@
+<div class="card character-card h-100 glass-panel border-0">
+
+    <div class="card-img-container">
+        <img
+            [src]="personaje.image"
+            [alt]="personaje.name"
+            class="character-img">
+    </div>
+
+    <div class="card-body d-flex flex-column justify-content-between p-4">
+
+        <div>
+            <h5 class="card-title text-center mb-3">
+                {{ personaje.name }}
+            </h5>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                <span class="badge badge-race">{{ personaje.race }}</span>
+                <span class="badge badge-gender">{{ personaje.gender }}</span>
+            </div>
+
+            <div class="character-info-grid mb-3">
+                <div class="info-row">
+                    <span class="info-label">Afiliación</span>
+                    <span class="info-val">{{ personaje.affiliation }}</span>
+                </div>
+            </div>
+
+            <p class="card-desc">
+                {{ personaje.description ? (personaje.description | slice:0:120) + '...' : 'Sin descripción disponible.' }}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card-footer bg-transparent border-0 text-center pb-4 pt-0">
+        <a
+            class="btn btn-primary w-100"
+            [routerLink]="['/detalle', personaje.id]">
+            Ver detalle
+        </a>
+    </div>
+
+</div>

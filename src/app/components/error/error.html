@@ -1,0 +1,8 @@
+<div class="error-card glass-panel p-4 text-center my-4" *ngIf="mensaje">
+    <div class="error-icon-wrapper mb-3">
+        <span class="error-icon">⚡</span>
+    </div>
+    <h5 class="text-white fw-bold mb-2">¡Problema de Comunicación!</h5>
+    <p class="error-text mb-0">{{ mensaje }}</p>
+    <p class="text-muted small mt-2">Por favor, comprueba tu conexión a internet o el estado del servidor.</p>
+</div>
